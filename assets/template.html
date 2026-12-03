@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>your year, wrapped</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --cobalt:#2B2BFF; --pink:#FF3EA5; --lime:#C8FF3D; --lilac:#CDBBFF; --sun:#FFE94D;
+  --tomato:#FF5A36; --cream:#FFF4E8; --plum:#2A0F3D; --indigo:#1B1464; --mint:#8EF5D0; --sky:#6EC8FF; --bubble:#FFB8DC;
+  --font:"Bricolage Grotesque","Arial Black",Impact,system-ui,sans-serif;
+}
+* { box-sizing:border-box; margin:0; padding:0; }
+html, body { height:100%; }
+body { background:var(--plum); font-family:var(--font); display:grid; place-items:center; overflow:hidden;
+  -webkit-tap-highlight-color:transparent; -webkit-font-smoothing:antialiased; }
+
+.stage { position:relative; height:94dvh; aspect-ratio:9/16; max-width:100vw; border-radius:28px; overflow:hidden;
+  container-type:size; user-select:none; touch-action:manipulation; box-shadow:0 0 0 3px var(--sun); }
+@media (max-width:600px) { .stage { height:100dvh; width:100vw; aspect-ratio:auto; border-radius:0; box-shadow:none; } }
+
+/* story progress */
+.bars { position:absolute; z-index:5; left:4cqw; right:4cqw; top:calc(env(safe-area-inset-top,0px) + 3cqw); display:flex; gap:1.2cqw; }
+.bar { position:relative; flex:1; height:4px; border-radius:4px; overflow:hidden; }
+.bar::before { content:""; position:absolute; inset:0; background:var(--ink,#fff); opacity:.3; }
+.bar i { position:absolute; inset:0; background:var(--ink,#fff); transform:scaleX(0); transform-origin:left center; }
+.bar.done i { transform:scaleX(1); }
+.bar.now i { animation:fill var(--dur) linear forwards; }
+.stage.held .bar.now i { animation-play-state:paused; }
+@keyframes fill { from { transform:scaleX(0); } to { transform:scaleX(1); } }
+
+/* slides */
+.slide { position:absolute; inset:0; display:flex; flex-direction:column; gap:4cqw;
+  padding:calc(env(safe-area-inset-top,0px) + 12cqw) 7cqw calc(env(safe-area-inset-bottom,0px) + 9cqw);
+  background:var(--bg); color:var(--ink); visibility:hidden; }
+.slide.on { visibility:visible; }
+.spacer { flex:1; }
+
+.kicker { font-size:6.4cqw; font-weight:600; line-height:1.15; letter-spacing:-.01em; max-width:88%; }
+.big { font-size:33cqw; font-weight:800; font-variation-settings:"wdth" 75, "opsz" 96; line-height:.8; letter-spacing:-.005em;
+  white-space:nowrap; margin-left:-1.5cqw; }
+.big.xl { font-size:44cqw; }
+.unit { font-size:11cqw; font-weight:800; line-height:.9; letter-spacing:-.01em; font-variation-settings:"wdth" 80; }
+.note { font-size:4.6cqw; font-weight:500; line-height:1.35; max-width:92%; }
+.mega { font-size:21cqw; font-weight:800; line-height:.84; letter-spacing:-.005em; font-variation-settings:"wdth" 75, "opsz" 96; }
+
+.sticker { align-self:flex-start; background:var(--st); color:var(--stink, var(--ink)); border:.7cqw solid var(--ink);
+  box-shadow:1.4cqw 1.4cqw 0 var(--ink); padding:2.6cqw 4.2cqw; border-radius:5cqw; font-size:5cqw; font-weight:700;
+  line-height:1.2; max-width:90%; transform:rotate(var(--r,-3deg)); }
+.sticker.right { align-self:flex-end; --r:3deg; }
+
+.chips { display:flex; flex-wrap:wrap; gap:2.4cqw; }
+.chip { border:.6cqw solid var(--ink); border-radius:99px; padding:1.6cqw 3.6cqw; font-size:4.4cqw; font-weight:700; }
+.chip b { font-weight:800; }
+
+.tags { display:flex; flex-direction:column; gap:3cqw; align-items:flex-start; }
+.tag { background:var(--ink); color:var(--bg); padding:2cqw 4cqw; border-radius:3cqw; font-size:6cqw; font-weight:800;
+  letter-spacing:-.02em; transform:rotate(var(--r)); max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.tag small { font-weight:500; font-size:4cqw; opacity:.8; margin-left:2cqw; }
+
+.clock { display:flex; align-items:flex-end; gap:.6cqw; height:22cqw; }
+.clock span { flex:1; background:var(--ink); border-radius:1cqw 1cqw 0 0; min-height:.8cqw; opacity:.55; }
+.clock span.peak { background:var(--sun); opacity:1; }
+.clock-labels { display:flex; justify-content:space-between; font-size:3.4cqw; font-weight:600; opacity:.8; }
+
+.tiles { display:grid; grid-template-columns:1fr 1fr; gap:3cqw; }
+.tile { border:.7cqw solid var(--ink); border-radius:5cqw; padding:3.6cqw; display:flex; flex-direction:column; gap:1cqw; background:var(--tilebg, transparent); }
+.tile b { font-size:12cqw; font-weight:800; line-height:.9; letter-spacing:0; font-variation-settings:"wdth" 75; }
+.tile span { font-size:4cqw; font-weight:600; line-height:1.2; }
+
+.toolrow { display:grid; grid-template-columns:24cqw 1fr; align-items:center; gap:3cqw; font-size:4.6cqw; font-weight:700; }
+.toolrow .t { height:7cqw; background:var(--ink); border-radius:0 3cqw 3cqw 0; display:flex; align-items:center; justify-content:flex-end;
+  padding-right:2cqw; color:var(--bg); font-size:3.8cqw; font-weight:800; min-width:12cqw; transform-origin:left; }
+
+.emoji { font-size:30cqw; line-height:1; }
+.persona { font-size:16cqw; font-weight:800; line-height:.86; letter-spacing:-.01em; font-variation-settings:"wdth" 75, "opsz" 96; }
+
+/* meme gifs: framed like a sticker, tilted */
+.gif { flex-shrink:0; align-self:flex-start; width:62cqw; height:36cqw; border:.7cqw solid var(--ink); border-radius:4cqw;
+  box-shadow:1.4cqw 1.4cqw 0 var(--ink); overflow:hidden; position:relative; background:var(--ink); transform:rotate(var(--r,-3deg)); }
+.gif.right { align-self:flex-end; }
+.gif img { width:100%; height:100%; object-fit:cover; display:block; }
+.gif figcaption { position:absolute; right:2cqw; bottom:1.6cqw; font-size:2.6cqw; font-weight:700; color:#fff;
+  background:rgba(0,0,0,.55); padding:.5cqw 1.6cqw; border-radius:99px; }
+.gif.ph { background:transparent; border-style:dashed; display:grid; place-items:center; text-align:center;
+  font-size:4.4cqw; font-weight:700; padding:3cqw; }
+
+/* fake sent-message bubbles for the vibe moments */
+.bubbles { display:flex; flex-direction:column; align-items:flex-end; gap:2cqw; }
+.bubble { background:var(--ink); color:var(--bg); font-size:5.6cqw; font-weight:700; line-height:1.15;
+  padding:2.6cqw 4.4cqw; border-radius:6cqw 6cqw 1.4cqw 6cqw; max-width:80%; }
+.bubble.loud { font-size:7.4cqw; font-weight:800; }
+
+/* summary card */
+.card { background:var(--cream); color:var(--plum); border-radius:6cqw; padding:5cqw; display:flex; flex-direction:column; gap:3cqw;
+  border:.7cqw solid var(--sun); }
+.card-head { display:flex; justify-content:space-between; align-items:baseline; font-weight:700; font-size:4.2cqw; }
+.card .persona { font-size:11.5cqw; }
+.card .tiles { gap:2.2cqw; }
+.card .tile { border:none; padding:3cqw; border-radius:4cqw; }
+.card .tile b { font-size:9.5cqw; }
+.card .tile span { font-size:3.5cqw; }
+.card-foot { font-size:3.6cqw; font-weight:600; opacity:.75; }
+.actions { display:flex; gap:3cqw; margin-bottom:4cqw; }
+.btn { flex:1; text-align:center; text-decoration:none; font-family:inherit; font-weight:800; font-size:4.4cqw; padding:3.6cqw 2cqw;
+  border-radius:99px; border:.7cqw solid var(--sun); color:var(--sun); background:transparent; cursor:pointer; }
+.btn.solid { background:var(--sun); color:var(--plum); }
+.btn:focus-visible { outline:3px solid var(--lime); outline-offset:3px; }
+
+/* the one orchestrated moment: stuff pops in when a slide lands */
+.slide.on .pop { animation:pop .55s cubic-bezier(.2,1.5,.35,1) both; animation-delay:calc(var(--i,0) * 110ms); }
+.slide.on .grow { animation:grow .7s cubic-bezier(.2,1,.3,1) both; animation-delay:calc(var(--i,0) * 60ms + 200ms); }
+@keyframes pop { from { opacity:0; transform:translateY(5cqw) scale(.85) rotate(var(--r,0deg)); } to { opacity:1; transform:rotate(var(--r,0deg)); } }
+@keyframes grow { from { transform:scaleX(0) scaleY(0); } }
+@media (prefers-reduced-motion:reduce) { .slide.on .pop, .slide.on .grow { animation:none; } }
+
+.hint { position:absolute; bottom:calc(env(safe-area-inset-bottom,0px) + 4cqw); left:0; right:0; text-align:center;
+  font-size:3.8cqw; font-weight:600; opacity:.7; color:var(--ink); pointer-events:none; }
+</style>
+</head>
+<body>
+<main class="stage" id="stage" aria-live="polite"></main>
+<script>
+const D = "__WRAPPED_DATA__";
+const DUR = 6500;
+
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+const fmt = (n) => Number(n || 0).toLocaleString("en-US");
+const compact = (n) => n >= 1e9 ? (n/1e9).toFixed(1).replace(/\.0$/,"")+"B" : n >= 1e6 ? (n/1e6).toFixed(1).replace(/\.0$/,"")+"M"
+  : n >= 1e4 ? (n/1e3).toFixed(1).replace(/\.0$/,"")+"K" : fmt(n);
+const hr = (h) => `${(h + 11) % 12 + 1}${h < 12 ? "am" : "pm"}`;
+const pick = (pairs, fallback) => (pairs.find(([cond]) => cond) || [0, fallback])[1];
+const dateLabel = (k) => k ? new Date(k + "T12:00:00").toLocaleDateString("en-US", { month: "long", day: "numeric" }).toLowerCase() : "";
+const v = D.vibes, who = D.handle || "you";
+
+const times = (n) => (n === 1 ? "time" : "times");
+const moment = (o) => ({ bg:o.bg, ink:o.ink, st:o.st, stink:o.stink, html: `
+    <p class="kicker pop">${o.kicker}</p>
+    <div class="spacer"></div>
+    <figure class="gif ${o.side || ""} pop" data-slot="${o.slot}" style="--i:1;--r:${o.r}deg"></figure>
+    <div class="big pop" style="--i:2">${compact(o.n)}</div>
+    <div class="unit pop" style="--i:3">${o.unit}</div>
+    <div class="bubbles pop" style="--i:4">${o.bubbles.map((b, i) => `<span class="bubble ${i ? "loud" : ""}">${b}</span>`).join("")}</div>
+    <div class="spacer"></div>
+    <div class="sticker ${o.side ? "" : "right"} pop" style="--i:5">${o.sticker}</div>` });
+const wtf = v.rage + v.bro, polite = v.please + v.thanks;
+
+const slides = [
+  // 1. intro
+  { bg:"var(--cobalt)", ink:"var(--sun)", st:"var(--pink)", stink:"var(--cream)", html: `
+    <p class="kicker pop">hey ${esc(who)} 👋</p>
+    <div class="spacer"></div>
+    <figure class="gif right pop" data-slot="intro" style="--i:1;--r:4deg"></figure>
+    <h1 class="mega pop" style="--i:1">your<br>${esc(D.year)}<br>in claude<br>code</h1>
+    <div class="sticker pop" style="--i:3">ok let's see the damage 👀</div>
+    <div class="spacer"></div>` , hint:"tap to start" },
+
+  // vibe moments, up front
+  moment({ slot:"wtf", bg:"var(--tomato)", ink:"var(--cream)", st:"var(--sun)", stink:"var(--plum)", r:-3,
+    kicker:"first things first. you and claude had", n:wtf, unit:"bro / wtf moments",
+    bubbles:["bro what is this 💀"],
+    sticker: pick([[wtf > 200, "claude has trust issues now"], [wtf > 50, "it's a situationship at this point"]], "barely any. suspiciously calm") }),
+
+  moment({ slot:"please", side:"right", bg:"var(--bubble)", ink:"var(--plum)", st:"var(--plum)", stink:"var(--bubble)", r:3,
+    kicker:"but also, you said please & thank you", n:polite, unit:times(polite),
+    bubbles:["thank you king 🙏"],
+    sticker: pick([[polite === 0, "zero thank yous. claude noticed"], [polite / Math.max(D.prompts, 1) > .15, "when the robots take over, you're spared 🫡"]], "manners: present. mostly") }),
+
+  moment({ slot:"caps", bg:"var(--sun)", ink:"var(--plum)", st:"var(--pink)", stink:"var(--cream)", r:-2,
+    kicker:"you went full caps lock", n:v.caps, unit:times(v.caps),
+    bubbles:["WHY IS IT DOING THIS"],
+    sticker: pick([[v.caps === 0, "never raised your voice. inner peace unlocked"], [v.caps > 20, "claude heard you the first time 😭"]], "only when it really mattered") }),
+
+  moment({ slot:"esc", side:"right", bg:"var(--mint)", ink:"var(--plum)", st:"var(--cobalt)", stink:"var(--cream)", r:3,
+    kicker:"you smashed esc on claude", n:v.interrupts, unit:times(v.interrupts),
+    bubbles:["wait no", "STOP"],
+    sticker: pick([[v.interrupts > 100, "let claude cook. please. it's begging"], [v.interrupts > 20, "trust issues, but fair ones"]], "patient. you let it cook 🧑‍🍳") }),
+
+  moment({ slot:"broken", bg:"var(--indigo)", ink:"var(--lilac)", st:"var(--pink)", stink:"var(--cream)", r:-3,
+    kicker:"and you typed \"still not working\"", n:v.stillBroken, unit:times(v.stillBroken),
+    bubbles:["still not working", "STILL NOT WORKING"],
+    sticker: v.stillBroken ? "claude remembers. (it doesn't, but still.)" : "worked first try every time. sure, bestie" }),
+
+  // 2. tokens
+  { bg:"var(--pink)", ink:"var(--plum)", st:"var(--sun)", html: `
+    <p class="kicker pop">this year you burned through</p>
+    <div class="spacer"></div>
+    <figure class="gif  pop" data-slot="tokens" style="--i:1;--r:-3deg"></figure>
+    <div class="big pop" style="--i:1">${compact(D.tokens.total)}</div>
+    <div class="unit pop" style="--i:2">tokens</div>
+    <p class="note pop" style="--i:3">that's about ${fmt(Math.max(1, Math.round(D.tokens.total / 130000)))} novels of text. you didn't read them. claude did.</p>
+    <div class="spacer"></div>
+    <div class="sticker pop" style="--i:4">${pick([
+      [D.tokens.total > 1e9, "a billion?? the data center put your name on a plaque"],
+      [D.tokens.total > 1e8, "the GPUs filed a noise complaint 🔥"],
+      [D.tokens.total > 1e7, "the GPUs felt that one"],
+      [D.tokens.total > 1e6, "solid. not unhinged. yet."],
+    ], "a light snack for the GPUs")}</div>` },
+
+  // 3. prompts
+  { bg:"var(--lime)", ink:"var(--cobalt)", st:"var(--cobalt)", stink:"var(--lime)", html: `
+    <p class="kicker pop">you slid into claude's dms</p>
+    <div class="spacer"></div>
+    <figure class="gif right pop" data-slot="prompts" style="--i:1;--r:3deg"></figure>
+    <div class="big pop" style="--i:1">${compact(D.prompts)}</div>
+    <div class="unit pop" style="--i:2">times</div>
+    <p class="note pop" style="--i:3">across ${fmt(D.sessions)} sessions. your longest prompt was ${fmt(D.longestPrompt)} characters, which is basically a cover letter.</p>
+    <div class="spacer"></div>
+    <div class="sticker right pop" style="--i:4">${pick([
+      [D.avgPrompt < 60, "'fix'. 'again'. 'no'. a minimalist king 🗿"],
+      [D.avgPrompt > 400, "you write essays. claude reads every word. respect"],
+    ], "clear communicator. honestly rare")}</div>` },
+
+  // 4. hours
+  { bg:"var(--lilac)", ink:"var(--plum)", st:"var(--pink)", stink:"var(--cream)", html: `
+    <p class="kicker pop">total time locked in</p>
+    <div class="spacer"></div>
+    <figure class="gif  pop" data-slot="hours" style="--i:1;--r:-2deg"></figure>
+    <div class="big pop" style="--i:1">${fmt(D.hours)}</div>
+    <div class="unit pop" style="--i:2">hours</div>
+    <p class="note pop" style="--i:3">that's ${fmt(Math.round(D.hours / 8))} full workdays of you and claude, staring at the same bug.</p>
+    <div class="spacer"></div>
+    <div class="sticker pop" style="--i:4">${pick([
+      [D.hours > 500, "touch grass speedrun: failed 🌱"],
+      [D.hours > 100, "this is a part-time job now"],
+    ], "healthy. suspiciously healthy")}</div>` },
+
+  // 5. projects
+  { bg:"var(--sun)", ink:"var(--cobalt)", st:"var(--pink)", stink:"var(--cream)", html: `
+    <p class="kicker pop">claude worked on</p>
+    <div class="big pop" style="--i:1">${fmt(D.projects.count)}</div>
+    <div class="unit pop" style="--i:2">${D.projects.count === 1 ? "project" : "projects"}</div>
+    <div class="spacer"></div>
+    <div class="tags">${D.projects.top.map((p, i) => `
+      <div class="tag pop" style="--i:${i + 3};--r:${[-2, 1.5, -1][i]}deg">${esc(p.name)}<small>${fmt(p.n)} prompts</small></div>`).join("")}
+    </div>
+    <div class="spacer"></div>
+    <div class="sticker right pop" style="--i:6">${D.projects.count > 15
+      ? "side quest collector. finishing is optional 🗺️"
+      : `${esc(D.projects.top[0]?.name || "one repo")} lived rent free in your head`}</div>` },
+
+  // 6. shipping
+  { bg:"var(--tomato)", ink:"var(--cream)", st:"var(--cobalt)", html: `
+    <p class="kicker pop">claude wrote</p>
+    <div class="spacer"></div>
+    <figure class="gif right pop" data-slot="shipping" style="--i:1;--r:3deg"></figure>
+    <div class="big pop" style="--i:1">${compact(D.linesWritten)}</div>
+    <div class="unit pop" style="--i:2">lines of code</div>
+    <div class="chips pop" style="--i:3">
+      <span class="chip"><b>${fmt(D.commits)}</b> commits</span>
+      <span class="chip"><b>${fmt(D.pushes)}</b> pushes</span>
+      <span class="chip"><b>${fmt(D.filesTouched)}</b> files touched</span>
+    </div>
+    <div class="spacer"></div>
+    <div class="sticker pop" style="--i:4">${pick([
+      [D.commits === 0, "0 commits. it's giving 'works on my machine'"],
+      [D.commits > 200, "certified shipper. prod is scared of you 🚀"],
+    ], "shipped it and didn't break prod (allegedly)")}</div>` },
+
+  // 7. night owl
+  { bg:"var(--indigo)", ink:"var(--lilac)", st:"var(--sun)", stink:"var(--plum)", html: `
+    <p class="kicker pop">your peak coding hour was</p>
+    <div class="big xl pop" style="--i:1">${hr(D.peakHour)}</div>
+    <div class="spacer"></div>
+    <div class="pop" style="--i:2">
+      <div class="clock">${D.hourly.map((n, i) => `<span class="grow ${i === D.peakHour ? "peak" : ""}" style="--i:${i};height:${Math.max(4, n / Math.max(...D.hourly) * 100)}%"></span>`).join("")}</div>
+      <div class="clock-labels"><span>12am</span><span>6am</span><span>12pm</span><span>6pm</span><span>11pm</span></div>
+    </div>
+    ${D.latest ? `<p class="note pop" style="--i:3">latest session: ${esc(D.latest.time)} on a ${esc(D.latest.day)}.</p>` : ""}
+    <div class="spacer"></div>
+    <div class="sticker pop" style="--i:4">${pick([
+      [D.nightShare > .15, "3am menace. please go to sleep 😭"],
+      [D.peakHour >= 9 && D.peakHour <= 17, "9-to-5 coder. HR is proud of you"],
+    ], "night shift grinder. respectable 🌙")}</div>` },
+
+  // 8. streak
+  { bg:"var(--mint)", ink:"var(--plum)", st:"var(--cobalt)", stink:"var(--cream)", html: `
+    <p class="kicker pop">your longest streak</p>
+    <div class="spacer"></div>
+    <figure class="gif  pop" data-slot="streak" style="--i:1;--r:-3deg"></figure>
+    <div class="big pop" style="--i:1">${fmt(D.streak)}</div>
+    <div class="unit pop" style="--i:2">days in a row</div>
+    <p class="note pop" style="--i:3">you showed up on ${fmt(D.activeDays)} days. ${D.busiest ? `biggest day was ${dateLabel(D.busiest.date)} with ${fmt(D.busiest.n)} prompts. what happened that day.` : ""}</p>
+    <div class="spacer"></div>
+    <div class="sticker right pop" style="--i:4">${pick([
+      [D.streak >= 30, "the duolingo owl is taking notes 🦉"],
+      [D.streak >= 7, "consistent. we love a routine"],
+    ], "commitment issues, but make it fashion")}</div>` },
+
+  // 10. toolbox
+  { bg:"var(--sky)", ink:"var(--plum)", st:"var(--sun)", html: `
+    <p class="kicker pop">claude's go-to moves</p>
+    <div class="spacer"></div>
+    <div style="display:flex;flex-direction:column;gap:2.6cqw">${D.tools.map((t, i) => `
+      <div class="toolrow pop" style="--i:${i + 1}"><span>${esc(t.name)}</span>
+        <div class="t grow" style="--i:${i};width:${Math.max(18, t.n / D.tools[0].n * 100)}%">${compact(t.n)}</div></div>`).join("")}
+    </div>
+    <div class="chips pop" style="--i:6">
+      ${D.language ? `<span class="chip">main character language: <b>${esc(D.language)}</b></span>` : ""}
+      ${D.models[0] ? `<span class="chip">ride or die: <b>${esc(D.models[0].name)}</b></span>` : ""}
+    </div>
+    <div class="spacer"></div>
+    ${D.bashTop ? `<div class="sticker right pop" style="--i:7"><b>${esc(D.bashTop)}</b> carried the whole team</div>` : ""}` },
+
+  // 11. archetype
+  { bg:"var(--cobalt)", ink:"var(--sun)", st:"var(--lime)", stink:"var(--cobalt)", html: `
+    <p class="kicker pop">your ${esc(D.year)} coding personality is</p>
+    <div class="spacer"></div>
+    <div class="emoji pop" style="--i:1;--r:-6deg">${D.archetype.emoji}</div>
+    <h2 class="persona pop" style="--i:2">${esc(D.archetype.title)}</h2>
+    <p class="note pop" style="--i:3">${esc(D.archetype.line)}</p>
+    <div class="spacer"></div>
+    <div class="sticker pop" style="--i:4">no cap, it fits</div>` },
+
+  // 12. share card
+  { bg:"var(--plum)", ink:"var(--sun)", st:"var(--sun)", last:true, html: `
+    <div class="card pop">
+      <div class="card-head"><span>${esc(who)}</span><span>${esc(D.year)} wrapped</span></div>
+      <div style="font-size:12cqw;line-height:1">${D.archetype.emoji}</div>
+      <div class="persona">${esc(D.archetype.title)}</div>
+      <div class="tiles">
+        <div class="tile" style="--tilebg:var(--pink)"><b>${compact(D.tokens.total)}</b><span>tokens burned</span></div>
+        <div class="tile" style="--tilebg:var(--lime)"><b>${compact(D.prompts)}</b><span>prompts</span></div>
+        <div class="tile" style="--tilebg:var(--lilac)"><b>${compact(D.linesWritten)}</b><span>lines shipped</span></div>
+        <div class="tile" style="--tilebg:var(--sun)"><b>${fmt(D.hours)}h</b><span>locked in</span></div>
+        <div class="tile" style="--tilebg:var(--mint)"><b>${fmt(D.streak)}d</b><span>longest streak</span></div>
+        <div class="tile" style="--tilebg:var(--sky)"><b>${hr(D.peakHour)}</b><span>peak hour</span></div>
+      </div>
+      <div class="card-foot">get yours at ${esc(D.site)}</div>
+    </div>
+    <div class="spacer"></div>
+    <div class="actions pop" style="--i:2">
+      <a class="btn solid" id="share" target="_blank" rel="noopener">post it on X</a>
+      <a class="btn" href="https://${esc(D.site)}" target="_blank" rel="noopener">get your friends wrapped →</a>
+    </div>` , hint:"screenshot this. you know what to do 📸" },
+];
+
+// ---------- build ----------
+const stage = document.getElementById("stage");
+stage.innerHTML = `<div class="bars">${slides.map(() => `<div class="bar"><i></i></div>`).join("")}</div>` +
+  slides.map((s, i) => `<section class="slide" aria-label="slide ${i + 1} of ${slides.length}"
+    style="--bg:${s.bg};--ink:${s.ink};--st:${s.st};${s.stink ? `--stink:${s.stink}` : ""}">${s.html}
+    ${s.hint ? `<p class="hint">${s.hint}</p>` : ""}</section>`).join("");
+
+const shareText = `my ${D.year} in claude code:\n🔥 ${compact(D.tokens.total)} tokens burned\n💬 ${compact(D.prompts)} prompts\n🚀 ${compact(D.linesWritten)} lines shipped\n\nverdict: ${D.archetype.title} ${D.archetype.emoji}`;
+document.getElementById("share").href =
+  `https://twitter.com/intent/tweet?text=${encodeURIComponent(shareText)}&url=${encodeURIComponent("https://" + D.site)}`;
+
+const els = [...stage.querySelectorAll(".slide")], bars = [...stage.querySelectorAll(".bar")];
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+let cur = -1;
+
+function go(n) {
+  n = Math.max(0, Math.min(slides.length - 1, n));
+  if (n === cur) return;
+  cur = n;
+  els.forEach((el, i) => el.classList.toggle("on", i === n));
+  stage.style.setProperty("--ink", slides[n].ink);
+  stage.style.setProperty("--dur", `${DUR}ms`);
+  bars.forEach((b, i) => {
+    b.classList.remove("now");
+    b.classList.toggle("done", i < n || (reduce && i === n) || (slides[n].last && i === n));
+  });
+  if (!reduce && !slides[n].last) { void bars[n].offsetWidth; bars[n].classList.add("now"); }
+}
+bars.forEach((b) => b.firstChild.addEventListener("animationend", () => go(cur + 1)));
+
+let downAt = 0;
+stage.addEventListener("pointerdown", (e) => { if (e.target.closest("a,button")) return; downAt = Date.now(); stage.classList.add("held"); });
+stage.addEventListener("pointerup", (e) => {
+  stage.classList.remove("held");
+  if (e.target.closest("a,button") || Date.now() - downAt > 300) return;
+  const r = stage.getBoundingClientRect();
+  go(e.clientX - r.left < r.width * 0.3 ? cur - 1 : cur + 1);
+});
+stage.addEventListener("pointercancel", () => stage.classList.remove("held"));
+addEventListener("keydown", (e) => {
+  if (e.key === "ArrowRight" || e.key === " ") { e.preventDefault(); go(cur + 1); }
+  if (e.key === "ArrowLeft") go(cur - 1);
+});
+go(0);
+
+// ---------- gifs ----------
+// each slide's GIF tier mirrors its sticker caption, so the meme roasts the same thing.
+// within a tier, the pick is seeded by the person's own numbers: friends with similar stats
+// still get different memes, and rerunning gives you the same one.
+const G = D.gifs || {};
+const TIER = {
+  intro:    () => "any",
+  wtf:      () => wtf > 200 ? "high" : wtf > 50 ? "mid" : "low",
+  please:   () => polite === 0 ? "zero" : polite / Math.max(D.prompts, 1) > .15 ? "polite" : "some",
+  caps:     () => v.caps === 0 ? "zero" : v.caps > 20 ? "high" : "mid",
+  esc:      () => v.interrupts > 100 ? "high" : v.interrupts > 20 ? "mid" : "low",
+  broken:   () => v.stillBroken === 0 ? "zero" : v.stillBroken > 50 ? "high" : "mid",
+  tokens:   () => D.tokens.total > 1e8 ? "huge" : D.tokens.total > 1e7 ? "big" : "small",
+  prompts:  () => D.avgPrompt < 60 ? "short" : D.avgPrompt > 400 ? "long" : "mid",
+  hours:    () => D.hours > 500 ? "high" : D.hours > 100 ? "mid" : "low",
+  shipping: () => D.commits === 0 ? "zero" : D.commits > 200 ? "high" : "mid",
+  streak:   () => D.streak >= 30 ? "high" : D.streak >= 7 ? "mid" : "low",
+};
+const seed = `${D.tokens.total}:${D.prompts}:${D.linesWritten}:${D.handle}`;
+const hash = (str) => { let h = 2166136261; for (const ch of str) { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619); } return h >>> 0; };
+const GIF_DATA = window.GIF_DATA || {};
+const gifFor = (slot) => {
+  const pool = (G.slots || {})[slot]?.[TIER[slot]?.()] || [];
+  if (!pool.length) return null;
+  const id = pool[hash(seed + slot) % pool.length];
+  return GIF_DATA[id] || `https://media.giphy.com/media/${encodeURIComponent(id)}/200.gif`;
+};
+stage.querySelectorAll("figure.gif").forEach((f) => {
+  const url = G.off ? null : gifFor(f.dataset.slot);
+  if (!url) return f.remove();
+  f.innerHTML = `<img src="${url}" alt=""><figcaption>via GIPHY</figcaption>`;
+  f.querySelector("img").onerror = () => f.remove();
+});
+</script>
+</body>
+</html>

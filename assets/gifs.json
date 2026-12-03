@@ -1,0 +1,149 @@
+{
+ "_readme": "each slide has tiers that match its sticker caption (see TIER in template.html). each tier is a list of GIPHY ids; every person gets one picked from their tier, the same one every time they rerun. add ids to give more variety. an id is the last part of a giphy.com/gifs/... link.",
+ "intro": {
+  "any": [
+   "37QVh74uQ5qeBOh0UF",
+   "3aGZA6WLI9Jde"
+  ]
+ },
+ "wtf": {
+  "high": [
+   "LyJ6KPlrFdKnK",
+   "3oFyDl7xbRgcAu8O8E"
+  ],
+  "mid": [
+   "H5C8CevNMbpBqNqFjl",
+   "AAsj7jdrHjtp6"
+  ],
+  "low": [
+   "Bz8WkRpfEEjVHUtzaP",
+   "PeQGg2lq8CXfghmxZb"
+  ]
+ },
+ "please": {
+  "polite": [
+   "7tOOULnvKLIXbWu07C",
+   "E8rJEUMGs9cyWEtNXT"
+  ],
+  "some": [
+   "h9TQwUxEla2nias5mi",
+   "hMQaLF661f5zHMCOrq"
+  ],
+  "zero": [
+   "o9qT6CP4XyICY",
+   "cOKCPsHUmVhLOozEOZ"
+  ]
+ },
+ "caps": {
+  "high": [
+   "2UlW42qqNY9udwlOke",
+   "ARnhaD4ES54lw7X2A4"
+  ],
+  "mid": [
+   "HTZVeK0esRjyw",
+   "DZR39sOOQWP8A7UoVs"
+  ],
+  "zero": [
+   "YA6dmVW0gfIw8",
+   "APKSIGvhsIFKNmKCnf"
+  ]
+ },
+ "esc": {
+  "high": [
+   "RXKCMLmch5W2Q",
+   "IzXmRTmKd0if6"
+  ],
+  "mid": [
+   "i0xGuo4o5PutVo0imJ",
+   "IQIn0hrwSvHFt0l5H6"
+  ],
+  "low": [
+   "VVYJ87fTetJfurwd36",
+   "l4rKv47lLAbJKTxnrf"
+  ]
+ },
+ "broken": {
+  "high": [
+   "YDEiyrRLa6ATrSNQND",
+   "Wq4XuPC9gFzR6",
+   "o7OChVtT1oqmk"
+  ],
+  "mid": [
+   "KV93T7Xrx8WptmDHjz",
+   "Du6tMeDy6DjzegxHoe"
+  ],
+  "zero": [
+   "KOvXB5LzdF3gqW3Skj",
+   "yNV22kqsrOQUPSzRtg"
+  ]
+ },
+ "tokens": {
+  "huge": [
+   "BTbo1iT1yEfOE",
+   "1n4iuWZFnTeN6qvdpD"
+  ],
+  "big": [
+   "cBY1FtFb96MfcpvNdA",
+   "nrXif9YExO9EI"
+  ],
+  "small": [
+   "Z9WzlgvoqJWdy78p8T",
+   "1AgEcoUZgCGL0sR4VU"
+  ]
+ },
+ "prompts": {
+  "mid": [
+   "13GIgrGdslD9oQ",
+   "NSzHiAwAcazs7dcDr9"
+  ],
+  "short": [
+   "dzPDaQLABRZkBfWQFE",
+   "9aHf71tfVRAXmSgnEj"
+  ],
+  "long": [
+   "nGtOFccLzujug",
+   "XQiJigZpYQ9dKrrEbv"
+  ]
+ },
+ "hours": {
+  "high": [
+   "Z1BTGhofioRxK",
+   "yDbQwkMKO5U9Nse6al"
+  ],
+  "mid": [
+   "l0MYNxXD1j3BEjT6E",
+   "JlzFdTkwh0ugo"
+  ],
+  "low": [
+   "Ct2fBe0rc69nq",
+   "XNQDgvHvDFnITnAAU5"
+  ]
+ },
+ "shipping": {
+  "high": [
+   "Hw8vYF4DNRCKY",
+   "GxSk8xCahCYVwph2Yp"
+  ],
+  "mid": [
+   "NSpjJkC2NZUG3WjvZK",
+   "3og0IAQG2BtR13joe4"
+  ],
+  "zero": [
+   "qGgv3aJdxQDlhnTI6D",
+   "hiMRjjRiwEFZiEPbgA"
+  ]
+ },
+ "streak": {
+  "high": [
+   "LTdlygHg2QyyQDq1h1",
+   "yFvzGAEbZFsmuQ9OYV"
+  ],
+  "mid": [
+   "SwD1p5MhQwoKyNpTR3"
+  ],
+  "low": [
+   "k3fTc8vOmbZRU8BCXW",
+   "Gg5MunDr5nPKl5B57Q"
+  ]
+ }
+}

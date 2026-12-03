@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>claude wrapped 2026</title>
+<meta name="description" content="your year in claude code, spotify wrapped style. tokens burned, 3am sessions, and a coding personality you'll want to post.">
+<meta property="og:title" content="claude wrapped 2026 🎁">
+<meta property="og:description" content="your year in claude code, wrapped. one command. stats never leave your machine.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ff3fa4">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&display=swap" rel="stylesheet">
+<style>
+:root { --pink:#ff3fa4; --ink:#2b1238; --lime:#c8ff3a; --blue:#2f2bff; --lilac:#cbbcff; --yellow:#ffe94a; }
+* { box-sizing:border-box; margin:0; }
+html, body { background:var(--pink); color:var(--ink); }
+body { font-family:"Bricolage Grotesque", system-ui, sans-serif; min-height:100dvh; overflow-x:hidden; }
+.wrap { max-width:720px; margin:0 auto; padding:28px 20px 64px; }
+nav { display:flex; justify-content:space-between; align-items:center; font-weight:700; font-size:17px; }
+nav a { color:var(--ink); text-decoration:none; border:2.5px solid var(--ink); border-radius:999px; padding:6px 14px; background:var(--yellow); box-shadow:3px 3px 0 var(--ink); }
+h1 { margin-top:56px; font-size:clamp(76px, 24vw, 176px); font-weight:800; line-height:.82; letter-spacing:-.005em;
+  font-variation-settings:"wdth" 75, "opsz" 96; }
+h1 span { display:block; color:var(--yellow); -webkit-text-stroke:3px var(--ink); paint-order:stroke fill; }
+.lede { margin-top:22px; font-size:clamp(20px, 5.2vw, 26px); font-weight:600; line-height:1.2; max-width:30ch; }
+.stickers { display:flex; flex-wrap:wrap; gap:10px; margin-top:24px; }
+.sticker { font-weight:700; font-size:16px; padding:8px 14px; border:2.5px solid var(--ink); border-radius:14px;
+  box-shadow:4px 4px 0 var(--ink); background:var(--lime); transform:rotate(var(--r,0deg)); }
+.sticker:nth-child(2) { background:var(--lilac); --r:2deg; }
+.sticker:nth-child(3) { background:var(--yellow); --r:-1.5deg; }
+.sticker:nth-child(1) { --r:-2deg; }
+.card { margin-top:44px; background:var(--ink); color:#fff; border-radius:24px; padding:22px; box-shadow:6px 6px 0 var(--blue); }
+.card h2 { font-size:15px; font-weight:700; text-transform:uppercase; letter-spacing:.08em; color:var(--lime); }
+.cmd { margin-top:14px; display:flex; gap:10px; align-items:stretch; }
+code { flex:1; min-width:0; font:600 14px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; background:#ffffff14;
+  border-radius:12px; padding:14px; overflow-x:auto; white-space:nowrap; }
+button.copy { font:700 15px "Bricolage Grotesque", sans-serif; border:0; border-radius:12px; padding:0 16px; background:var(--lime); color:var(--ink); cursor:pointer; }
+button.copy:active { transform:translateY(1px); }
+.then { margin-top:16px; font-size:17px; line-height:1.35; }
+.then b { color:var(--yellow); }
+.cta { display:flex; flex-wrap:wrap; gap:12px; margin-top:28px; }
+.btn { display:inline-flex; align-items:center; gap:8px; font-weight:800; font-size:19px; text-decoration:none; color:var(--ink);
+  background:var(--lime); border:3px solid var(--ink); border-radius:16px; padding:14px 20px; box-shadow:5px 5px 0 var(--ink); }
+.btn.alt { background:#fff; }
+.btn:active { transform:translate(3px,3px); box-shadow:2px 2px 0 var(--ink); }
+.grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:44px; }
+.tile { border:3px solid var(--ink); border-radius:18px; padding:16px; background:var(--pink); }
+.tile b { display:block; font-size:clamp(34px, 10vw, 54px); font-weight:800; line-height:.9; font-variation-settings:"wdth" 75; }
+.tile span { display:block; margin-top:6px; font-weight:600; font-size:15px; line-height:1.2; }
+.tile:nth-child(1) { background:var(--yellow); } .tile:nth-child(4) { background:var(--lilac); }
+.fine { margin-top:44px; font-size:15px; line-height:1.45; font-weight:500; max-width:52ch; }
+.fine a { color:var(--ink); font-weight:700; }
+footer { margin-top:28px; font-size:14px; font-weight:600; opacity:.75; }
+@media (prefers-reduced-motion:no-preference) {
+  h1, .lede, .stickers, .card { animation:pop .6s cubic-bezier(.2,1.4,.4,1) both; }
+  .lede { animation-delay:.08s } .stickers { animation-delay:.16s } .card { animation-delay:.24s }
+  @keyframes pop { from { opacity:0; transform:translateY(18px) scale(.97) } }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav><span>wrapped 🎁</span><a href="https://github.com/mxsafiri/claude-wrapped">★ github</a></nav>
+
+  <h1>claude<span>wrapped</span></h1>
+  <p class="lede">your year in claude code, spotify wrapped style. one command. zero uploads.</p>
+  <div class="stickers">
+    <div class="sticker">tokens burned 🔥</div>
+    <div class="sticker">your 3am era 🌙</div>
+    <div class="sticker">coding personality 🧬</div>
+  </div>
+
+  <section class="card" id="install">
+    <h2>get yours</h2>
+    <div class="cmd">
+      <code id="cmd">git clone https://github.com/mxsafiri/claude-wrapped ~/.claude/skills/wrapped</code>
+      <button class="copy" data-copy="cmd">copy</button>
+    </div>
+    <p class="then">then open claude code and say <b>"show me my wrapped"</b></p>
+    <p class="then" style="font-size:15px;opacity:.8">no claude code? <code style="display:block;margin-top:6px;padding:8px 10px;font-size:13px;white-space:normal;word-break:break-all">node ~/.claude/skills/wrapped/scripts/wrapped.mjs</code> (node 18+)</p>
+  </section>
+
+  <div class="cta">
+    <a class="btn" href="demo.html">watch a demo ▶</a>
+    <a class="btn alt" href="https://github.com/mxsafiri/claude-wrapped">star the repo ★</a>
+  </div>
+
+  <div class="grid" aria-label="what you get">
+    <div class="tile"><b>16</b><span>slides of pure roast</span></div>
+    <div class="tile"><b>9</b><span>personality types</span></div>
+    <div class="tile"><b>60+</b><span>memes, picked by your numbers</span></div>
+    <div class="tile"><b>0</b><span>bytes of your data uploaded</span></div>
+  </div>
+
+  <p class="fine">everything runs on your machine from your local claude code logs. we never see your prompts, your projects, or your stats. the only network call is the slideshow loading meme gifs from giphy. open source, read every line on <a href="https://github.com/mxsafiri/claude-wrapped">github</a>.</p>
+  <footer>not affiliated with anthropic or spotify. made with too many tokens.</footer>
+</div>
+<script>
+document.querySelectorAll("button.copy").forEach(b => b.addEventListener("click", async () => {
+  const t = document.getElementById(b.dataset.copy).textContent;
+  try { await navigator.clipboard.writeText(t); b.textContent = "copied ✓"; }
+  catch { b.textContent = "select it"; }
+  setTimeout(() => b.textContent = "copy", 1600);
+}));
+</script>
+</body>
+</html>
